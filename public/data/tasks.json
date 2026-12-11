@@ -1,0 +1,124 @@
+[
+  {
+    "id": "1",
+    "title": "Submit OOP coursework",
+    "description": "Final checks, zip the project and upload to Blackboard.",
+    "category": "university",
+    "priority": "urgent",
+    "status": "in-progress",
+    "dueDate": "2027-01-04",
+    "createdAt": "2026-12-01",
+    "notes": "Check the zip before uploading."
+  },
+  {
+    "id": "2",
+    "title": "Pay electricity bill",
+    "description": "Pay the monthly electricity bill online.",
+    "category": "finance",
+    "priority": "high",
+    "status": "pending",
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-12-02"
+  },
+  {
+    "id": "3",
+    "title": "Morning run",
+    "description": "30 minute run before breakfast.",
+    "category": "health",
+    "priority": "low",
+    "status": "completed",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-12-09"
+  },
+  {
+    "id": "4",
+    "title": "Read React Router docs",
+    "description": "Read the sections on nested routes and dynamic routes.",
+    "category": "university",
+    "priority": "medium",
+    "status": "pending",
+    "dueDate": "2026-12-11",
+    "createdAt": "2026-12-08"
+  },
+  {
+    "id": "5",
+    "title": "Team meeting preparation",
+    "description": "Prepare notes and questions for the weekly team meeting.",
+    "category": "work",
+    "priority": "high",
+    "status": "in-progress",
+    "dueDate": "2026-12-11",
+    "createdAt": "2026-12-09"
+  },
+  {
+    "id": "6",
+    "title": "Buy groceries",
+    "description": "Rice, vegetables, eggs and fruit.",
+    "category": "personal",
+    "priority": "low",
+    "status": "pending",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "7",
+    "title": "Database revision",
+    "description": "Revise ER diagrams and normalisation.",
+    "category": "university",
+    "priority": "high",
+    "status": "pending",
+    "dueDate": "2026-12-15",
+    "createdAt": "2026-12-05",
+    "notes": "Use past exam questions."
+  },
+  {
+    "id": "8",
+    "title": "Book dentist appointment",
+    "description": "Call the clinic and book a check-up.",
+    "category": "health",
+    "priority": "medium",
+    "status": "pending",
+    "dueDate": "2026-12-09",
+    "createdAt": "2026-12-03"
+  },
+  {
+    "id": "9",
+    "title": "Update CV",
+    "description": "Add recent certificates and project links.",
+    "category": "personal",
+    "priority": "medium",
+    "status": "completed",
+    "dueDate": "2026-12-07",
+    "createdAt": "2026-11-28"
+  },
+  {
+    "id": "10",
+    "title": "Plan monthly budget",
+    "description": "List income, fixed costs and savings goal for January.",
+    "category": "finance",
+    "priority": "medium",
+    "status": "pending",
+    "dueDate": "2026-12-28",
+    "createdAt": "2026-12-10"
+  },
+  {
+    "id": "11",
+    "title": "Fix website contact form",
+    "description": "Check validation and the success message.",
+    "category": "work",
+    "priority": "urgent",
+    "status": "in-progress",
+    "dueDate": "2026-12-13",
+    "createdAt": "2026-12-06"
+  },
+  {
+    "id": "12",
+    "title": "Organise study desk",
+    "description": "Clear the desk and sort notes into folders.",
+    "category": "other",
+    "priority": "low",
+    "status": "completed",
+    "dueDate": "2026-12-06",
+    "createdAt": "2026-12-04"
+  }
+]
