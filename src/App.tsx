@@ -1,5 +1,6 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
+import Dashboard from './pages/Dashboard';
 import Placeholder from './pages/Placeholder';
 import Tasks from './pages/Tasks';
 
@@ -8,7 +9,7 @@ function App() {
         <Routes>
             <Route element={<AppLayout />}>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
+                <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/tasks" element={<Tasks />} />
                 <Route path="/settings" element={<Placeholder title="Settings" />} />
                 <Route
