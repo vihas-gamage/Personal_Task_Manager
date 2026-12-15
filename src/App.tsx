@@ -1,28 +1,28 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
 import Placeholder from './pages/Placeholder';
+import Tasks from './pages/Tasks';
 
-// All the pages (routes) of the app.
 function App() {
-  return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
-        <Route path="/tasks" element={<Placeholder title="All Tasks" />} />
-        <Route path="/settings" element={<Placeholder title="Settings" />} />
-        <Route
-          path="*"
-          element={
-            <div>
-              <h1>Page not found</h1>
-              <Link to="/dashboard">Back to dashboard</Link>
-            </div>
-          }
-        />
-      </Route>
-    </Routes>
-  );
+    return (
+        <Routes>
+            <Route element={<AppLayout />}>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
+                <Route path="/tasks" element={<Tasks />} />
+                <Route path="/settings" element={<Placeholder title="Settings" />} />
+                <Route
+                    path="*"
+                    element={
+                        <div>
+                            <h1>Page not found</h1>
+                            <Link to="/dashboard">Back to dashboard</Link>
+                        </div>
+                    }
+                />
+            </Route>
+        </Routes>
+    );
 }
 
 export default App;

@@ -14,7 +14,7 @@ export async function getTasks(): Promise<Task[]> {
 
     const tasks: Task[] = await response.json();
     return tasks;
-  } catch (error) {
+  } catch  {
     // Any problem (no network, missing file, bad JSON) ends up here.
     throw new Error('Could not load tasks. Please try again.');
   }
