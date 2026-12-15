@@ -1,11 +1,21 @@
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Badge from '../components/common/Badge';
+import Button from '../components/common/Button';
+import ConfirmDialog from '../components/common/ConfirmDialog';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { useTaskById } from '../hooks/useTasks';
+import { useTaskStore } from '../store/taskStore';
 
 function TaskDetails() {
-    const { id } = useParams(); // the :id from the address
+    const { id } = useParams();
+    const navigate = useNavigate();
     const { task, loading, error } = useTaskById(id);
+    const deleteTask = useTaskStore((state) => state.deleteTask);
+    const completeTask = useTaskStore((state) => state.completeTask);
+
+    // true while the "are you sure?" pop-up is open
+    const [showConfirm, setShowConfirm] = useState(false);
 
     if (loading) {
         return <LoadingSpinner />;
@@ -23,6 +33,11 @@ function TaskDetails() {
         );
     }
 
+    function handleDelete() {
+        deleteTask(task.id);
+        navigate('/tasks', { state: { message: 'Task deleted.' } });
+    }
+
     return (
         <div>
             <h1>{task.title}</h1>
@@ -33,7 +48,22 @@ function TaskDetails() {
             <p>Due: {task.dueDate}</p>
             <p>Created: {task.createdAt}</p>
             {task.notes && <p>Notes: {task.notes}</p>}
+
+            <Link to={'/tasks/' + task.id + '/edit'} className="btn btn-secondary">Edit</Link>
+            {task.status !== 'completed' && (
+                <Button text="Mark completed" onClick={() => completeTask(task.id)} />
+            )}
+            <Button text="Delete" variant="secondary" onClick={() => setShowConfirm(true)} />
             <Link to="/tasks">Back to tasks</Link>
+
+            {showConfirm && (
+                <ConfirmDialog
+                    title="Delete task?"
+                    message={'Delete "' + task.title + '"? This cannot be undone.'}
+                    onConfirm={handleDelete}
+                    onCancel={() => setShowConfirm(false)}
+                />
+            )}
         </div>
     );
 }
