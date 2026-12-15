@@ -14,3 +14,10 @@ export function todayString(): string {
 export function isOverdue(task: Task): boolean {
     return task.status !== 'completed' && task.dueDate < todayString();
 }
+// Turns ['low', 'high'] into options for a dropdown: { value, label }.
+export function makeOptions(values: string[]) {
+    return values.map((value) => ({
+        value: value,
+        label: value.charAt(0).toUpperCase() + value.slice(1),
+    }));
+}
