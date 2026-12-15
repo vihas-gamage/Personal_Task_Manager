@@ -1,26 +1,158 @@
-:root { --primary:#4F46E5; --bg:#F8FAFC; --card:#fff; --text:#0F172A; --muted:#64748B; --border:#E2E8F0; }
-* { box-sizing: border-box; }
-body { margin:0; font-family:Inter, system-ui, sans-serif; background:var(--bg); color:var(--text); }
-.layout { display:grid; grid-template-columns:220px 1fr; min-height:100vh; }
-.sidebar { background:var(--card); border-right:1px solid var(--border); padding:20px; }
-nav { display:flex; flex-direction:column; gap:4px; margin-top:20px; }
-nav a { padding:10px; border-radius:8px; color:var(--muted); text-decoration:none; }
-nav a.active { background:var(--primary); color:#fff; }
-main { padding:24px; }
-.menu-btn { display:none; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
-.btn { border:1px solid var(--primary); border-radius:8px; padding:8px 14px; cursor:pointer; }
-.btn-primary { background:var(--primary); color:#fff; }
-.btn-secondary { background:#fff; color:var(--primary); }
-.field { display:grid; gap:4px; margin-bottom:12px; }
-.field input { padding:10px; border:1px solid var(--border); border-radius:8px; }
-.error { color:#B91C1C; margin:0; }
-.badge { border:2px solid; border-radius:99px; padding:2px 8px; font-size:12px; }
-.low,.completed { border-color:#16A34A; } .medium,.in-progress { border-color:#3B82F6; }
-.high,.pending { border-color:#F59E0B; } .urgent { border-color:#EF4444; }
-:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
-@media (max-width:700px) {
-  .layout { display:block; }
-  .menu-btn { display:inline; float:right; }
-  nav { display:none; } nav.open { display:flex; }
+:root {
+    --primary: #4F46E5;
+    --bg: #F8FAFC;
+    --card: #fff;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns:220px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 20px;
+}
+
+nav a {
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+nav a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+main {
+    padding: 24px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.btn {
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--primary);
+}
+
+.field {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.field input {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.error {
+    color: #B91C1C;
+    margin: 0;
+}
+
+.badge {
+    border: 2px solid;
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.low, .completed {
+    border-color: #16A34A;
+}
+
+.medium, .in-progress {
+    border-color: #3B82F6;
+}
+
+.high, .pending {
+    border-color: #F59E0B;
+}
+
+.urgent {
+    border-color: #EF4444;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        display: block;
+    }
+
+    .menu-btn {
+        display: inline;
+        float: right;
+    }
+
+    nav {
+        display: none;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .stat strong { font-size: 28px; }
+  .card { margin-bottom: 12px; }
+  .card h2 { margin-top: 0; font-size: 18px; }
+  .overdue { border-color: #EF4444; }
+  progress { width: 100%; }
 }
