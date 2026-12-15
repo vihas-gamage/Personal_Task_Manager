@@ -155,4 +155,16 @@ main {
   .card h2 { margin-top: 0; font-size: 18px; }
   .overdue { border-color: #EF4444; }
   progress { width: 100%; }
+
+
 }
+
+a.btn { display: inline-block; text-decoration: none; margin-right: 8px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.field select, .field textarea {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+.success { color: #15803D; }
