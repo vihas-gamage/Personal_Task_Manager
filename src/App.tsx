@@ -5,7 +5,7 @@ import Placeholder from './pages/Placeholder';
 import Tasks from './pages/Tasks';
 import CreateTask from './pages/CreateTask';
 import TaskDetails from './pages/TaskDetails';
-
+import EditTask from './pages/EditTask';
 function App() {
     return (
         <Routes>
@@ -15,6 +15,7 @@ function App() {
                 <Route path="/tasks" element={<Tasks />} />
                 <Route path="/tasks/new" element={<CreateTask />} />
                 <Route path="/tasks/:id" element={<TaskDetails />} />
+                <Route path="/tasks/:id/edit" element={<EditTask />} />
                 <Route path="/settings" element={<Placeholder title="Settings" />} />
                 <Route
                     path="*"
