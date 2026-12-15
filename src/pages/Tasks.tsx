@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router-dom';
 import Button from '../components/common/Button';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -7,12 +8,13 @@ import { useTasks } from '../hooks/useTasks';
 function Tasks() {
     const { tasks, loading, error, loadTasks } = useTasks();
 
-    // 1. Still loading
+    // A message sent from another page, such as "Task created."
+    const location = useLocation();
+    const state = location.state as { message?: string } | null;
+
     if (loading) {
         return <LoadingSpinner />;
     }
-
-    // 2. Something went wrong
     if (error) {
         return (
             <div>
@@ -22,18 +24,17 @@ function Tasks() {
         );
     }
 
-    // 3. Loaded, but no tasks
-    if (tasks.length === 0) {
-        return <EmptyState title="No tasks found" message="Add a new task to get started." />;
-    }
-
-    // 4. Success: show the tasks
     return (
         <div>
             <h1>All Tasks</h1>
-            {tasks.map((task) => (
-                <TaskCard key={task.id} task={task} />
-            ))}
+            {state && state.message && <p role="status" className="success">{state.message}</p>}
+            <Link to="/tasks/new" className="btn btn-primary">+ New Task</Link>
+
+            {tasks.length === 0 ? (
+                <EmptyState title="No tasks found" message="Add a new task to get started." />
+            ) : (
+                tasks.map((task) => <TaskCard key={task.id} task={task} />)
+            )}
         </div>
     );
 }
