@@ -6,7 +6,7 @@ import TaskCard from '../components/tasks/TaskCard';
 import { useTasks } from '../hooks/useTasks';
 import { categories, isOverdue, priorities, todayString } from '../utils/taskUtils';
 import type { Task } from '../types/task';
-
+import { Link } from 'react-router-dom';
 // A heading with a list of task cards. Used four times below.
 interface TaskSectionProps {
     title: string;
@@ -68,7 +68,7 @@ function Dashboard() {
         <div>
             <h1>Dashboard</h1>
             <p>Welcome back! Today is {new Date().toDateString()}.</p>
-
+            <Link to="/tasks/new" className="btn btn-primary">+ Add Task</Link>
             <div className="stats">
                 <StatCard label="Total Tasks" value={total} />
                 <StatCard label="Completed" value={completed} />

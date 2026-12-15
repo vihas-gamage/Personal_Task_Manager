@@ -3,6 +3,8 @@ import AppLayout from './components/layout/AppLayout';
 import Dashboard from './pages/Dashboard';
 import Placeholder from './pages/Placeholder';
 import Tasks from './pages/Tasks';
+import CreateTask from './pages/CreateTask';
+import TaskDetails from './pages/TaskDetails';
 
 function App() {
     return (
@@ -11,6 +13,8 @@ function App() {
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/tasks" element={<Tasks />} />
+                <Route path="/tasks/new" element={<CreateTask />} />
+                <Route path="/tasks/:id" element={<TaskDetails />} />
                 <Route path="/settings" element={<Placeholder title="Settings" />} />
                 <Route
                     path="*"
