@@ -1,12 +1,27 @@
+
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import type { Task, TaskCategory, TaskPriority, TaskStatus } from '../../types/task';
+
+import type {
+    Task,
+    TaskCategory,
+    TaskPriority,
+    TaskStatus
+} from '../../types/task';
+
 import Button from '../common/Button';
 import Input from '../common/Input';
 import Select from '../common/Select';
-import { categories, makeOptions, priorities, statuses, todayString } from '../../utils/taskUtils';
 
-// One form for creating AND editing a task.
+import {
+    categories,
+    makeOptions,
+    priorities,
+    statuses,
+    todayString
+} from '../../utils/taskUtils';
+
+// Form properties
 interface TaskFormProps {
     initialTask?: Task;
     onSubmit: (task: Task) => void;
@@ -18,16 +33,25 @@ function TaskForm(props: TaskFormProps) {
 
     const [title, setTitle] = useState(old ? old.title : '');
     const [description, setDescription] = useState(old ? old.description : '');
-    const [category, setCategory] = useState(old ? old.category : 'university');
-    const [priority, setPriority] = useState(old ? old.priority : 'medium');
-    const [status, setStatus] = useState(old ? old.status : 'pending');
-    const [dueDate, setDueDate] = useState(old ? old.dueDate : '');
-    const [notes, setNotes] = useState(old && old.notes ? old.notes : '');
 
-    // NEW: should we show the error messages yet? Not until the first Save click.
+    const [category, setCategory] = useState<TaskCategory>(
+        old ? old.category : 'university'
+    );
+
+    const [priority, setPriority] = useState<TaskPriority>(
+        old ? old.priority : 'medium'
+    );
+
+    const [status, setStatus] = useState<TaskStatus>(
+        old ? old.status : 'pending'
+    );
+
+    const [dueDate, setDueDate] = useState(old ? old.dueDate : '');
+    const [notes, setNotes] = useState(old ? old.notes || '' : '');
+
     const [showErrors, setShowErrors] = useState(false);
 
-    // NEW: validation rules. We check them again on every keystroke.
+    // Validation
     const errors: { [field: string]: string } = {};
 
     if (title.trim() === '') {
@@ -50,10 +74,10 @@ function TaskForm(props: TaskFormProps) {
 
     const hasErrors = Object.keys(errors).length > 0;
 
+    // Submit form
     function handleSubmit(event: FormEvent) {
         event.preventDefault();
 
-        // NEW: stop here if something is invalid.
         if (hasErrors) {
             setShowErrors(true);
             return;
@@ -63,46 +87,99 @@ function TaskForm(props: TaskFormProps) {
             id: old ? old.id : 't' + Date.now(),
             title: title.trim(),
             description: description.trim(),
-            category: category as TaskCategory,
-            priority: priority as TaskPriority,
-            status: status as TaskStatus,
+            category: category,
+            priority: priority,
+            status: status,
             dueDate: dueDate,
             createdAt: old ? old.createdAt : todayString(),
-            notes: notes.trim(),
+            notes: notes.trim()
         };
+
         props.onSubmit(task);
     }
 
     return (
         <form onSubmit={handleSubmit} noValidate className="card">
-            <Input id="title" label="Title" value={title} onChange={(e) => setTitle(e.target.value)}
-                   error={showErrors ? errors.title : ''} />
+
+            <Input
+                id="title"
+                label="Title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                error={showErrors ? errors.title : ''}
+            />
 
             <div className="field">
                 <label htmlFor="description">Description</label>
-                <textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)}
-                          aria-invalid={showErrors && errors.description ? true : false} />
-                {showErrors && errors.description && <p className="error">{errors.description}</p>}
+
+                <textarea
+                    id="description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    aria-invalid={showErrors && !!errors.description}
+                />
+
+                {showErrors && errors.description && (
+                    <p className="error">{errors.description}</p>
+                )}
             </div>
 
-            <Select id="category" label="Category" value={category}
-                    onChange={(e) => setCategory(e.target.value as TaskCategory)} options={makeOptions(categories)} />
-            <Select id="priority" label="Priority" value={priority}
-                    onChange={(e) => setPriority(e.target.value as TaskPriority)} options={makeOptions(priorities)} />
-            <Select id="status" label="Status" value={status}
-                    onChange={(e) => setStatus(e.target.value as TaskStatus)} options={makeOptions(statuses)} />
+            <Select
+                id="category"
+                label="Category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value as TaskCategory)}
+                options={makeOptions(categories)}
+            />
 
-            <Input id="dueDate" label="Due date" type="date" value={dueDate}
-                   onChange={(e) => setDueDate(e.target.value)} error={showErrors ? errors.dueDate : ''} />
+            <Select
+                id="priority"
+                label="Priority"
+                value={priority}
+                onChange={(e) => setPriority(e.target.value as TaskPriority)}
+                options={makeOptions(priorities)}
+            />
+
+            <Select
+                id="status"
+                label="Status"
+                value={status}
+                onChange={(e) => setStatus(e.target.value as TaskStatus)}
+                options={makeOptions(statuses)}
+            />
+
+            <Input
+                id="dueDate"
+                label="Due date"
+                type="date"
+                value={dueDate}
+                onChange={(e) => setDueDate(e.target.value)}
+                error={showErrors ? errors.dueDate : ''}
+            />
 
             <div className="field">
                 <label htmlFor="notes">Notes (optional)</label>
-                <textarea id="notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
+
+                <textarea
+                    id="notes"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                />
             </div>
 
-            {/* NEW: disabled while errors are showing, until the user fixes them */}
-            <Button type="submit" text="Save" disabled={showErrors && hasErrors} />
-            <Button text="Cancel" variant="secondary" onClick={props.onCancel} />
+            <Button
+                type="submit"
+                text="Save"
+                disabled={showErrors && hasErrors}
+            />
+
+            <Button
+                type="button"
+                text="Cancel"
+                variant="secondary"
+                onClick={props.onCancel}
+            />
+
         </form>
     );
 }
