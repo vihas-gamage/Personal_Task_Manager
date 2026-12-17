@@ -21,3 +21,5 @@ export function makeOptions(values: string[]) {
         label: value.charAt(0).toUpperCase() + value.slice(1),
     }));
 }
+// Gives each priority a number, so we can sort low to urgent.
+export const priorityOrder = { low: 1, medium: 2, high: 3, urgent: 4 };
