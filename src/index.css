@@ -176,3 +176,10 @@ a.btn { display: inline-block; text-decoration: none; margin-right: 8px; }
     place-items: center;
 }
 .dialog { max-width: 380px; }
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
