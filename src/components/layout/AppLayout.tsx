@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import Button from '../common/Button';
+import { useAuthStore } from '../../store/authStore';
 
-// The sidebar menu and the page area. Every page is shown inside <Outlet />.
 const links = [
   { path: '/dashboard', label: 'Dashboard' },
   { path: '/tasks', label: 'All Tasks' },
@@ -10,36 +10,33 @@ const links = [
 ];
 
 function AppLayout() {
-  // true when the menu is open on a small screen
   const [menuOpen, setMenuOpen] = useState(false);
 
-  function toggleMenu() {
-    setMenuOpen(!menuOpen);
-  }
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
+  // NEW: who is logged in, and how to log out.
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
 
   return (
-    <div className="layout">
-      <header className="sidebar">
-        <strong>TASKFLOW</strong>
-        <span className="menu-btn">
-          <Button text="Menu" onClick={toggleMenu} expanded={menuOpen} />
+      <div className="layout">
+        <header className="sidebar">
+          <strong>TASKFLOW</strong>
+          <span className="menu-btn">
+          <Button text="Menu" onClick={() => setMenuOpen(!menuOpen)} expanded={menuOpen} />
         </span>
-        <nav className={menuOpen ? 'open' : ''}>
-          {links.map((link) => (
-            <NavLink key={link.path} to={link.path} onClick={closeMenu}>
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
-      </header>
-      <main>
-        <Outlet />
-      </main>
-    </div>
+          <nav className={menuOpen ? 'open' : ''}>
+            {links.map((link) => (
+                <NavLink key={link.path} to={link.path} onClick={() => setMenuOpen(false)}>
+                  {link.label}
+                </NavLink>
+            ))}
+            <p>{user ? user.name : ''}</p>
+            <Button text="Logout" variant="secondary" onClick={logout} />
+          </nav>
+        </header>
+        <main>
+          <Outlet />
+        </main>
+      </div>
   );
 }
 
