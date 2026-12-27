@@ -1,14 +1,20 @@
 import { Link } from 'react-router-dom';
 import type { Task } from '../../types/task';
 import Badge from '../common/Badge';
+import Button from '../common/Button';
 import { isOverdue } from '../../utils/taskUtils';
 
+// onComplete and onReopen are optional: the card shows a button only if given.
 interface TaskCardProps {
     task: Task;
+    onComplete?: (id: string) => void;
+    onReopen?: (id: string) => void;
 }
 
 function TaskCard(props: TaskCardProps) {
     const task = props.task;
+    const onComplete = props.onComplete;
+    const onReopen = props.onReopen;
 
     return (
         <article className="card">
@@ -20,6 +26,13 @@ function TaskCard(props: TaskCardProps) {
             <Badge value={task.status} />
             {isOverdue(task) && <Badge value="overdue" />}
             <p>Due: {task.dueDate}</p>
+
+            {onComplete && task.status !== 'completed' && (
+                <Button text="Mark completed" variant="secondary" onClick={() => onComplete(task.id)} />
+            )}
+            {onReopen && task.status === 'completed' && (
+                <Button text="Reopen" variant="secondary" onClick={() => onReopen(task.id)} />
+            )}
         </article>
     );
 }
