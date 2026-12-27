@@ -23,3 +23,10 @@ export function makeOptions(values: string[]) {
 }
 // Gives each priority a number, so we can sort low to urgent.
 export const priorityOrder = { low: 1, medium: 2, high: 3, urgent: 4 };
+
+// How many days from today until a date. 1 means tomorrow.
+export function daysUntil(dueDate: string): number {
+    const today = new Date(todayString());
+    const due = new Date(dueDate);
+    return Math.round((due.getTime() - today.getTime()) / 86400000);
+}
