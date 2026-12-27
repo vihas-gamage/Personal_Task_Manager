@@ -7,6 +7,10 @@ import { useAuthStore } from '../../store/authStore';
 const links = [
   { path: '/dashboard', label: 'Dashboard' },
   { path: '/tasks', label: 'All Tasks' },
+  { path: '/my-day', label: 'My Day' },
+  { path: '/upcoming', label: 'Upcoming' },
+  { path: '/categories', label: 'Categories' },
+  { path: '/completed', label: 'Completed' },
   { path: '/settings', label: 'Settings' },
 ];
 
