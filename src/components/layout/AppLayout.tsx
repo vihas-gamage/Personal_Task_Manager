@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import Button from '../common/Button';
@@ -12,7 +13,7 @@ const links = [
 function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // NEW: who is logged in, and how to log out.
+  // Get logged-in user and logout function
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
 
@@ -20,19 +21,35 @@ function AppLayout() {
       <div className="layout">
         <header className="sidebar">
           <strong>TASKFLOW</strong>
+
           <span className="menu-btn">
-          <Button text="Menu" onClick={() => setMenuOpen(!menuOpen)} expanded={menuOpen} />
+          <Button
+              text="Menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+          />
         </span>
+
           <nav className={menuOpen ? 'open' : ''}>
             {links.map((link) => (
-                <NavLink key={link.path} to={link.path} onClick={() => setMenuOpen(false)}>
+                <NavLink
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMenuOpen(false)}
+                >
                   {link.label}
                 </NavLink>
             ))}
+
             <p>{user ? user.name : ''}</p>
-            <Button text="Logout" variant="secondary" onClick={logout} />
+
+            <Button
+                text="Logout"
+                variant="secondary"
+                onClick={logout}
+            />
           </nav>
         </header>
+
         <main>
           <Outlet />
         </main>
