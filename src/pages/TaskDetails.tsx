@@ -7,7 +7,8 @@ import Button from '../components/common/Button';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 
-import { useTaskById } from '../hooks/useTasks';
+import { useCompleteTask, useTaskById } from '../hooks/useTasks';
+import { useToastStore } from '../store/toastStore';
 import { useTaskStore } from '../store/taskStore';
 
 function TaskDetails() {
@@ -17,7 +18,8 @@ function TaskDetails() {
     const { task, loading, error } = useTaskById(id);
 
     const deleteTask = useTaskStore((state) => state.deleteTask);
-    const completeTask = useTaskStore((state) => state.completeTask);
+    const completeTask = useCompleteTask();
+    const showToast = useToastStore((state) => state.showToast);
 
     const [showConfirm, setShowConfirm] = useState(false);
 
@@ -48,9 +50,8 @@ function TaskDetails() {
 
         deleteTask(task.id);
 
-        navigate('/tasks', {
-            state: { message: 'Task deleted.' }
-        });
+        showToast('Task deleted.', 'success');
+        navigate('/tasks');
     }
 
     return (
@@ -93,7 +94,11 @@ function TaskDetails() {
             {showConfirm && (
                 <ConfirmDialog
                     title="Delete task?"
-                    message={'Delete "' + task.title + '"? This cannot be undone.'}
+                    message={
+                        'Delete "' +
+                        task.title +
+                        '"? This cannot be undone.'
+                    }
                     onConfirm={handleDelete}
                     onCancel={() => setShowConfirm(false)}
                 />

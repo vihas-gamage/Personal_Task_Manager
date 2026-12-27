@@ -4,12 +4,13 @@ import TaskForm from '../components/tasks/TaskForm';
 import { useTaskById } from '../hooks/useTasks';
 import { useTaskStore } from '../store/taskStore';
 import type { Task } from '../types/task';
-
+import { useToastStore } from '../store/toastStore';
 function EditTask() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { task, loading, error } = useTaskById(id);
     const updateTask = useTaskStore((state) => state.updateTask);
+    const showToast = useToastStore((state) => state.showToast);
 
     if (loading) {
         return <LoadingSpinner />;
@@ -28,7 +29,8 @@ function EditTask() {
 
     function handleSubmit(updated: Task) {
         updateTask(updated);
-        navigate('/tasks', { state: { message: 'Task updated.' } });
+        showToast('Task updated.', 'success');
+        navigate('/tasks');
     }
 
     return (
