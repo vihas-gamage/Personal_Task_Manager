@@ -143,21 +143,19 @@ main {
     nav.open {
         display: flex;
     }
+}
 
-  .stats {
+.stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
     margin: 16px 0;
-  }
-  .stat strong { font-size: 28px; }
-  .card { margin-bottom: 12px; }
-  .card h2 { margin-top: 0; font-size: 18px; }
-  .overdue { border-color: #EF4444; }
-  progress { width: 100%; }
-
-
 }
+.stat strong { font-size: 28px; }
+.card { margin-bottom: 12px; }
+.card h2 { margin-top: 0; font-size: 18px; }
+.overdue { border-color: #EF4444; }
+progress { width: 100%; }
 
 a.btn { display: inline-block; text-decoration: none; margin-right: 8px; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }

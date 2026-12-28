@@ -13,8 +13,33 @@ interface AuthState {
     logout: () => void;
 }
 
+// Read any saved token safely in case sessionStorage is blocked by browser privacy settings.
+function loadToken(): string {
+    try {
+        return sessionStorage.getItem(TOKEN_KEY) || '';
+    } catch {
+        return '';
+    }
+}
+
+function saveToken(token: string) {
+    try {
+        sessionStorage.setItem(TOKEN_KEY, token);
+    } catch {
+        // If saving fails, login still works for the current visit.
+    }
+}
+
+function clearToken() {
+    try {
+        sessionStorage.removeItem(TOKEN_KEY);
+    } catch {
+        // Ignore storage errors on logout.
+    }
+}
+
 // If we logged in earlier in this browser tab, the token is still saved.
-const savedToken = sessionStorage.getItem(TOKEN_KEY) || '';
+const savedToken = loadToken();
 
 export const useAuthStore = create<AuthState>((set) => ({
     token: savedToken,
@@ -26,7 +51,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
         if (email === demoUser.email && password === demoPassword) {
             const token = 'demo-token-' + Date.now(); // a fake token
-            sessionStorage.setItem(TOKEN_KEY, token);
+            saveToken(token);
             set({ token: token, user: demoUser });
             return true; // success
         }
@@ -34,7 +59,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     },
 
     logout: () => {
-        sessionStorage.removeItem(TOKEN_KEY);
+        clearToken();
         set({ token: '', user: null });
     },
 }));
