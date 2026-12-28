@@ -116,11 +116,18 @@ function TaskForm(props: TaskFormProps) {
                     id="description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    aria-invalid={showErrors && !!errors.description}
+                    aria-invalid={showErrors && errors.description ? true : false}
+                    aria-describedby={
+                        showErrors && errors.description
+                            ? 'description-error'
+                            : undefined
+                    }
                 />
 
                 {showErrors && errors.description && (
-                    <p className="error">{errors.description}</p>
+                    <p id="description-error" className="error">
+                        {errors.description}
+                    </p>
                 )}
             </div>
 
