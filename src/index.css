@@ -225,3 +225,36 @@ a { color: var(--primary); }
     background: var(--card);
     color: var(--text);
 }
+
+/* ---------- Responsive ---------- */
+.card { overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.dialog { width: calc(100% - 32px); }
+.toast { max-width: calc(100% - 32px); }
+.btn { min-height: 44px; }
+a.btn { display: inline-flex; align-items: center; }
+nav a { padding: 12px 10px; }
+
+/* On big screens the sidebar stays in place while the page scrolls. */
+@media (min-width: 701px) {
+    .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+
+/* ---------- Accessibility ---------- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    z-index: 30;
+}
+.skip-link:focus { left: 8px; }
+main:focus { outline: none; }
+
+/* In dark mode, error and success text need lighter colours to stay readable. */
+:root[data-theme='dark'] .error { color: #FCA5A5; }
+:root[data-theme='dark'] .success { color: #86EFAC; }
