@@ -6,14 +6,15 @@ function Toast() {
     const type = useToastStore((state) => state.type);
     const hideToast = useToastStore((state) => state.hideToast);
 
-    if (message === '') {
-        return null; // nothing to show
-    }
-
+    // The outer box is always on the page, so screen readers notice new messages.
     return (
-        <div className={'toast toast-' + type} role={type === 'error' ? 'alert' : 'status'}>
-            <span>{message}</span>
-            <button onClick={hideToast} aria-label="Close message">×</button>
+        <div role="status" aria-live="polite">
+            {message !== '' && (
+                <div className={'toast toast-' + type}>
+                    <span>{message}</span>
+                    <button onClick={hideToast} aria-label="Close message">×</button>
+                </div>
+            )}
         </div>
     );
 }
