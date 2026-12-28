@@ -205,3 +205,23 @@ a.btn { display: inline-block; text-decoration: none; margin-right: 8px; }
 .toast-success { background: #15803D; }
 .toast-error { background: #B91C1C; }
 .toast button { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+
+/* Dark theme: only the colour variables change. */
+:root[data-theme='dark'] {
+    --bg: #0B1220;
+    --card: #1E293B;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --border: #334155;
+    --primary: #818CF8;
+}
+/* The dark primary colour is light, so buttons need dark text. */
+:root[data-theme='dark'] .btn-primary,
+:root[data-theme='dark'] nav a.active { color: #0F172A; }
+
+.btn-secondary { background: var(--card); }
+a { color: var(--primary); }
+.field input, .field select, .field textarea {
+    background: var(--card);
+    color: var(--text);
+}
