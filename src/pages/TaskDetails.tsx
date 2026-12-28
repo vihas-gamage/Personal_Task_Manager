@@ -69,27 +69,29 @@ function TaskDetails() {
 
             {task.notes && <p>Notes: {task.notes}</p>}
 
-            <Link
-                to={'/tasks/' + task.id + '/edit'}
-                className="btn btn-secondary"
-            >
-                Edit
-            </Link>
+            <div className="actions">
+                <Link
+                    to={'/tasks/' + task.id + '/edit'}
+                    className="btn btn-secondary"
+                >
+                    Edit
+                </Link>
 
-            {task.status !== 'completed' && (
+                {task.status !== 'completed' && (
+                    <Button
+                        text="Mark completed"
+                        onClick={() => completeTask(task.id)}
+                    />
+                )}
+
                 <Button
-                    text="Mark completed"
-                    onClick={() => completeTask(task.id)}
+                    text="Delete"
+                    variant="secondary"
+                    onClick={() => setShowConfirm(true)}
                 />
-            )}
 
-            <Button
-                text="Delete"
-                variant="secondary"
-                onClick={() => setShowConfirm(true)}
-            />
-
-            <Link to="/tasks">Back to tasks</Link>
+                <Link to="/tasks">Back to tasks</Link>
+            </div>
 
             {showConfirm && (
                 <ConfirmDialog
