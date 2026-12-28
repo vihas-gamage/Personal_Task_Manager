@@ -4,7 +4,6 @@ import Badge from '../common/Badge';
 import Button from '../common/Button';
 import { isOverdue } from '../../utils/taskUtils';
 
-// onComplete and onReopen are optional: the card shows a button only if given.
 interface TaskCardProps {
     task: Task;
     onComplete?: (id: string) => void;
@@ -28,10 +27,20 @@ function TaskCard(props: TaskCardProps) {
             <p>Due: {task.dueDate}</p>
 
             {onComplete && task.status !== 'completed' && (
-                <Button text="Mark completed" variant="secondary" onClick={() => onComplete(task.id)} />
+                <Button
+                    text="Mark completed"
+                    ariaLabel={'Mark completed: ' + task.title}
+                    variant="secondary"
+                    onClick={() => onComplete(task.id)}
+                />
             )}
             {onReopen && task.status === 'completed' && (
-                <Button text="Reopen" variant="secondary" onClick={() => onReopen(task.id)} />
+                <Button
+                    text="Reopen"
+                    ariaLabel={'Reopen: ' + task.title}
+                    variant="secondary"
+                    onClick={() => onReopen(task.id)}
+                />
             )}
         </article>
     );
