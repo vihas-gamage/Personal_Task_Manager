@@ -1,12 +1,13 @@
-import react from '@vitejs/plugin-react'
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-// https://vite.dev/config/
 export default defineConfig({
-  base: '/taskflow/',
+  base: '/Personal_Task_Manager/',
+
   plugins: [react()],
+
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
   },
-})
+});
